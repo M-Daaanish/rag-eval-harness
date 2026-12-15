@@ -1,0 +1,41 @@
+id,type,question,expected_answer,source_file,source_section,evidence
+q01,single,What is the default timeout for each test?,30 seconds.,test-timeouts-js.md,Introduction,30 seconds by default
+q02,single,What is the default timeout for auto-retrying assertions such as toHaveText?,5 seconds.,test-timeouts-js.md,Expect timeout,5 seconds by default
+q03,single,Is there a default timeout for the whole test run?,"No. There is no default global timeout, but you can set one in the config.",test-timeouts-js.md,Global timeout,There is no default global timeout
+q04,single,Are failing tests retried by default?,No. Failing tests are not retried unless retries are enabled.,test-retries-js.md,Retries,By default failing tests are not retried.
+q05,single,Which command line retries failing tests up to 3 times?,npx playwright test --retries=3,test-retries-js.md,Retries,npx playwright test --retries=3
+q06,single,"In the default retry mode, when does the retry run?",Immediately: the retry runs before the tests that did not run yet.,test-retries-js.md,Retry mode,The retry runs before the tests that did not run yet. This is the default.
+q07,single,"By default, are tests inside a single file run in parallel?","No. Tests in a single file run in order, in the same worker; test files run in parallel.",test-parallel-js.md,Parallelism,"By default, tests in a single file are run in order"
+q08,single,How do you disable parallelism from the command line?,Run with --workers=1 (or set workers: 1 in the config).,test-parallel-js.md,Disable parallelism,npx playwright test --workers=1
+q09,single,How many workers are recommended on CI?,"One worker, to prioritise stability and reproducibility.",ci.md,Workers,to prioritize stability and reproducibility
+q10,single,Which command installs the browsers and their operating system dependencies on CI?,npx playwright install --with-deps,ci.md,Introduction,npx playwright install --with-deps
+q11,single,Which Node.js versions does Playwright support?,"The latest 22.x, 24.x or 26.x.",intro-js.md,System requirements,"Node.js: latest 22.x, 24.x or 26.x."
+q12,single,Which reporter is the default on CI?,The dot reporter.,test-reporters-js.md,Reporters on CI,This is the default on CI.
+q13,single,Where is the HTML report written by default?,Into the playwright-report folder.,test-reporters-js.md,HTML reporter,written into the `playwright-report` folder
+q14,single,Which locator type does Playwright recommend prioritizing?,"Role locators, for example page.getByRole.",locators.md,Locate by role,We recommend prioritizing role locators to locate elements
+q15,single,Are CSS and XPath locators recommended?,"No. The DOM often changes, which makes them non-resilient; prefer role locators or test ids.",locators.md,Locate by CSS or XPath,CSS and XPath are not recommended as the DOM can often change
+q16,single,"Before clicking, what must be true about the locator in terms of matched elements?","It must resolve to exactly one element (and the element must be visible, stable, receive events, be enabled and not inert).",actionability.md,Introduction,locator resolves to exactly one element
+q17,single,Does Locator.fill wait for the element to be Stable?,"No. fill checks Visible, Enabled, Editable and Not Inert, but not Stable or Receives Events.",actionability.md,Actionability table,| `Locator.fill` | Yes | - | - | Yes | Yes | Yes |
+q20,single,"Where should authentication state be saved, and what should you do with that folder in git?","In playwright/.auth, and add it to .gitignore.",auth.md,Introduction,add it to your `.gitignore`
+q21,single,Which Playwright call lets you mock an API request?,"page.route, then route.fulfill to return the mocked response.",mock.md,Mock APIs,await page.route('*/**/api/v1/fruits'
+q23,single,What two benefits do page object models give?,They simplify authoring and simplify maintenance.,pom.md,Introduction,simplify authoring
+q24,single,Which command reruns only the tests that failed last time?,npx playwright test --last-failed,running-tests-js.md,Run failed tests,npx playwright test --last-failed
+q25,single,Where does Playwright store the list of failed tests from the previous run?,In <outputDir>/.last-run.json.,running-tests-js.md,Run failed tests,.last-run.json
+q26,single,Which flag runs tests in headed mode?,--headed,running-tests-js.md,Run tests in headed mode,npx playwright test --headed
+q27,single,What does Playwright recommend instead of videos and screenshots for CI failures?,The trace viewer.,best-practices-js.md,Configure debugging,instead of videos and screenshots
+q28,single,When are traces set to run on CI by default?,On the first retry of a failed test.,best-practices-js.md,Configure debugging,set to run on CI on the first retry of a failed test
+q29,multi,"What is the difference between the test timeout and the assertion timeout, and what are their defaults?",The test timeout (30 seconds) covers the whole test including fixtures and beforeEach hooks. The assertion timeout (5 seconds) is separate and applies to each auto-retrying expect.,test-timeouts-js.md; test-configuration-js.md,Timeouts,30 seconds by default || 5 seconds by default
+q30,multi,How do I use one worker on CI but the default locally?,Set workers: process.env.CI ? 1 : undefined in the config.,ci.md; test-configuration-js.md,Workers,"workers: process.env.CI ? 1 : undefined,"
+q31,multi,How do I use the dot reporter on CI and the list reporter locally?,Set reporter: process.env.CI ? 'dot' : 'list' in the config.,test-reporters-js.md,Reporters on CI,"reporter: process.env.CI ? 'dot' : 'list',"
+q32,multi,"What happens to a worker when a test fails, and how does that affect a retry?","The worker is shut down after a failure to keep a clean environment, so the retry starts in a new worker process.",test-parallel-js.md; test-retries-js.md,Workers and retries,Workers are always shutdown after a || A new worker process starts with the retry
+q33,multi,"How do I make tests start already signed in, and where does the saved state live?",Save the state in a setup project to playwright/.auth/user.json and point storageState at that file in the config.,auth.md,Basic: shared account,storageState: 'playwright/.auth/user.json'
+q34,multi,"How do I open the HTML report after a run, and where is it stored by default?",Run npx playwright show-report; the report is in the playwright-report folder.,intro-js.md; test-reporters-js.md,HTML reports,npx playwright show-report || written into the `playwright-report` folder
+q35,multi,"Which locator type suits a button, and which checks does click wait for?","Role locators suit interactive elements such as buttons; click waits for visible, stable, receives events, enabled and not inert.",locators.md; actionability.md,Locators and actionability,For interactive elements like || element is [Visible]
+q36,multi,How do I debug one test on line 10 of example.spec.ts?,npx playwright test example.spec.ts:10 --debug,debug.md; running-tests-js.md,Debugging,npx playwright test example.spec.ts:10 --debug
+q37,unanswerable,How do I test an Electron app with Playwright?,The documents do not cover this. The app should say it does not know.,,,"searched corpus, no match for: electron"
+q38,unanswerable,How does Playwright compare with Cypress?,The documents do not cover this. The app should say it does not know.,,,"searched corpus, no match for: cypress"
+q39,unanswerable,How do I migrate a Selenium test suite to Playwright?,The documents do not cover this. The app should say it does not know.,,,"searched corpus, no match for: selenium"
+q40,unanswerable,How do I test a WebView2 desktop application?,The documents do not cover this. The app should say it does not know.,,,"searched corpus, no match for: webview"
+q41,unanswerable,How do I load and test a Chrome extension?,The documents do not cover this. The app should say it does not know.,,,"searched corpus, no match for: chrome extension"
+q43,unanswerable,How do I fake the system time with the clock API?,The documents do not cover this. The app should say it does not know.,,,"searched corpus, no match for: clock"
+q44,unanswerable,How do I run Playwright tests on BrowserStack?,The documents do not cover this. The app should say it does not know.,,,"searched corpus, no match for: browserstack"
